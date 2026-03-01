@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    container_name: tool_warehouse
+    command: gunicorn core.wsgi:application --bind 0.0.0.0:8003
+    ports:
+      - "8003:8003"
+    volumes:
+      - ./db.sqlite3:/app/db.sqlite3
+    env_file:
+      - .env
+    restart: unless-stopped
